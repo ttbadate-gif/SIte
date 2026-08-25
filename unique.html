@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation Spéciale</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fcf8f2;
+            font-family: 'Georgia', serif;
+            color: #333;
+        }
+        
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #dcd1c4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .step-header {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #9e9388;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .banner {
+            border: 1px solid #d8ccbc;
+            border-left: 3px solid #7b1e34;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #665c54;
+            margin-bottom: 20px;
+            text-align: left;
+            background: #faf8f5;
+        }
+        
+        h1 {
+            font-style: italic;
+            color: #7b1e34;
+            font-size: 32px;
+            margin: 0 0 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: #8a7f75;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0c4b6;
+            border-radius: 4px;
+            background: #faf8f5;
+            font-family: 'Georgia', serif;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        .hint {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .time-btn {
+            padding: 8px;
+            border: 1px solid #dcd1c4;
+            background: #faf8f5;
+            font-family: 'Georgia', serif;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        
+        .time-btn.selected {
+            background: #7b1e34;
+            color: white;
+            border-color: #7b1e34;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        button.btn-main {
+            background-color: #7b1e34;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button.btn-secondary {
+            background: transparent;
+            border: 1px solid #d0c4b6;
+            color: #7b1e34;
+            padding: 12px 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        /* Styles de la vue invitation pour le destinataire */
+        
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 50px;
+        }
+        
+        #btn-no {
+            background-color: #f0f0f0;
+            color: #555;
+            position: relative;
+            z-index: 999;
+        }
+        
+        .link-box {
+            word-break: break-all;
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= FORMULAIRE DE CRÉATION ================= -->
+    <div id="builder-container">
+
+        <!-- Étape 1 -->
+        <div id="step-1" class="card">
+            <div class="step-header">Étape 1 sur 4</div>
+            <div class="banner">Crée ton invitation personnalisée.</div>
+            <h1>Vous êtes qui ?</h1>
+            <div class="form-group">
+                <label>Son prénom (ou surnom)</label>
+                <input type="text" id="target_name" placeholder="Ex: Andrea">
+            </div>
+            <div class="form-group">
+                <label>Ton prénom</label>
+                <input type="text" id="sender_name" placeholder="Ex: Martial">
+            </div>
+            <div class="actions">
+                <div></div>
+                <button class="btn-main" onclick="nextStep(2)">Continuer</button>
+            </div>
+        </div>
+
+        <!-- Étape 2 -->
+        <div id="step-2" class="card hidden">
+            <div class="step-header">Étape 2 sur 4</div>
+            <h1>Vous allez faire quoi ?</h1>
+            <div class="form-group">
+                <label>L'activité</label>
+                <input type="text" id="activity" value="un date">
+            </div>
+            <div class="form-group">
+                <label>Le lieu</label>
+                <input type="text" id="location" placeholder="Ex: Un resto au centre-ville">
+            </div>
+            <div class="actions">
+                <button class="btn-secondary" onclick="nextStep(1)">Retour</button>
+                <button class="btn-main" onclick="nextStep(3)">Continuer</button>
+            </div>
+        </div>
+
+        <!-- Étape 3 -->
+        <div id="step-3" class="card hidden">
+            <div class="step-header">Étape 3 sur 4</div>
+            <h1>Quand ?</h1>
+            <div class="form-group">
+                <label>Les horaires proposés</label>
+                <div class="time-grid">
+                    <button class="time-btn" onclick="toggleTime(this)">19:00</button>
+                    <button class="time-btn selected" onclick="toggleTime(this)">19:30</button>
+                    <button class="time-btn selected" onclick="toggleTime(this)">20:00</button>
+                    <button class="time-btn selected" onclick="toggleTime(this)">20:30</button>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-secondary" onclick="nextStep(2)">Retour</button>
+                <button class="btn-main" onclick="nextStep(4)">Continuer</button>
+            </div>
+        </div>
+
+        <!-- Étape 4 -->
+        <div id="step-4" class="card hidden">
+            <div class="step-header">Étape 4 sur 4</div>
+            <h1>Le mot de la fin</h1>
+            <div class="form-group">
+                <label>Ton petit mot sur la carte</label>
+                <textarea id="note" rows="3">Habille-toi bien, je passe te chercher.</textarea>
+            </div>
+            <div class="actions">
+                <button class="btn-secondary" onclick="nextStep(3)">Retour</button>
+                <button class="btn-main" onclick="generateLink()">Générer le lien</button>
+            </div>
+        </div>
+
+        <!-- Étape Finale : Génération du Lien -->
+        <div id="step-result" class="card hidden">
+            <div class="step-header">C'est prêt !</div>
+            <h1>Ton lien est créé</h1>
+            <p class="hint">Copie ce lien et envoie-le à la personne :</p>
+            <div class="link-box" id="generated-link"></div>
+            <button class="btn-main" onclick="copyLink()">Copier le lien 📋</button>
+        </div>
+
+    </div>
+
+    <!-- ================= VUE INVITATION (Côté destinataire) ================= -->
+    <div id="invitation-container" class="hidden">
+
+        <!-- Ouverture Enveloppe -->
+        <div id="invite-envelope" class="card" onclick="openEnvelope()">
+            <div style="font-size: 50px; cursor: pointer;">✉️</div>
+            <p class="step-header" style="margin-top: 15px;">CLIQUE POUR OUVRIR</p>
+        </div>
+
+        <!-- Question avec bouton qui fuit -->
+        <div id="invite-question" class="card hidden">
+            <p class="step-header">POUR <span id="display-target"></span></p>
+            <h1>Ça te dit <span id="display-activity"></span> avec moi ?</h1>
+            <p class="hint">(dire non ne sert à rien, mais tu peux essayer)</p>
+
+            <div class="btn-container">
+                <button class="btn-main" onclick="acceptInvite()">Oui</button>
+                <button id="btn-no" class="btn-main" onmouseover="moveNo()" onclick="moveNo()">Non</button>
+            </div>
+        </div>
+
+        <!-- Confirmation & Plan -->
+        <div id="invite-plan" class="card hidden">
+            <p class="step-header">PARFAIT</p>
+            <h1>Voilà le plan</h1>
+            <p id="display-activity-confirm" style="font-weight: bold;"></p>
+            <p id="display-location" style="color: #666;"></p>
+            <p class="hint" id="display-note" style="margin: 20px 0; font-style: italic;"></p>
+            <div style="background: #faf8f5; padding: 10px; border-radius: 4px; border: 1px solid #dcd1c4; margin-bottom: 20px;">
+                <span id="display-times" style="color: #7b1e34; font-weight: bold;"></span>
+            </div>
+            <button class="btn-main" onclick="alert('C\'est noté ! ❤️')">Confirmer</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialisation
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            // Si l'URL contient des paramètres, on affiche l'invitation
+            if (urlParams.has('to')) {
+                document.getElementById('builder-container').classList.add('hidden');
+                document.getElementById('invitation-container').classList.remove('hidden');
+
+                document.getElementById('display-target').innerText = urlParams.get('to');
+                document.getElementById('display-activity').innerText = urlParams.get('act') || 'un date';
+                document.getElementById('display-activity-confirm').innerText = urlParams.get('act') || 'un date';
+                document.getElementById('display-location').innerText = '📍 ' + (urlParams.get('loc') || 'Lieu surprise');
+                document.getElementById('display-times').innerText = '⏰ Horaires : ' + (urlParams.get('time') || '20h00');
+                document.getElementById('display-note').innerText = '"' + (urlParams.get('note') || '') + '"';
+            }
+        };
+
+        // Formulaire
+        function nextStep(step) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`step-${i}`).classList.add('hidden');
+            }
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+        }
+
+        function toggleTime(btn) {
+            btn.classList.toggle('selected');
+        }
+
+        function generateLink() {
+            const target = document.getElementById('target_name').value || 'Toi';
+            const sender = document.getElementById('sender_name').value || '';
+            const activity = document.getElementById('activity').value || 'un date';
+            const location = document.getElementById('location').value || '';
+            const note = document.getElementById('note').value || '';
+
+            const selectedTimes = Array.from(document.querySelectorAll('.time-btn.selected'))
+                .map(b => b.innerText).join(' ou ');
+
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?to=${encodeURIComponent(target)}&act=${encodeURIComponent(activity)}&loc=${encodeURIComponent(location)}&time=${encodeURIComponent(selectedTimes)}&note=${encodeURIComponent(note)}`;
+
+            document.getElementById('step-4').classList.add('hidden');
+            document.getElementById('step-result').classList.remove('hidden');
+            document.getElementById('generated-link').innerText = shareUrl;
+        }
+
+        function copyLink() {
+            const linkText = document.getElementById('generated-link').innerText;
+            navigator.clipboard.writeText(linkText);
+            alert("Lien copié dans le presse-papier !");
+        }
+
+        // Vue invitation
+        function openEnvelope() {
+            document.getElementById('invite-envelope').classList.add('hidden');
+            document.getElementById('invite-question').classList.remove('hidden');
+        }
+
+        function moveNo() {
+            const btnNo = document.getElementById('btn-no');
+            const maxX = window.innerWidth - btnNo.offsetWidth - 30;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 30;
+
+            const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        }
+
+        function acceptInvite() {
+            document.getElementById('invite-question').classList.add('hidden');
+            document.getElementById('invite-plan').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
